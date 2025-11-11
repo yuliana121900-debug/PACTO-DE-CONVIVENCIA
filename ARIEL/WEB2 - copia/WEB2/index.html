@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacto de Convivencia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ✅ Imagen de inicio centrada -->
+  <div id="intro">
+    <img src="img/pin.jpg" alt="Inicio" class="intro-img">
+  </div>
+
+  <!-- === Encabezado con imágenes flotantes y título animado === -->
+  <header id="contenido">
+    <div class="imagenes-header">
+      <img src="img/hoja1.jpg" alt="Decoración 1" class="float1">
+      <img src="img/hoja2.jpg" alt="Decoración 2" class="float2">
+      <img src="img/hoja3.jpg" alt="Decoración 3" class="float3">
+    </div>
+
+    <h1>PACTO DE CONVIVENCIA</h1>
+    <p>INSTITUCION TECNICA CIUDAD IBAGUE</p>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#normas">Normas</a></li>
+        <li><a href="#valores">Valores</a></li>
+        <li><a href="#contacto">Compromiso</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- === Banner rotativo === -->
+  <div class="banner" id="inicio">
+    <div class="slides">
+      <img src="img/banner1.jpg" alt="Imagen 1">
+      <img src="img/banner2.jpg" alt="Imagen 2">
+      <img src="img/banner3.jpg" alt="Imagen 3">
+    </div>
+    <div class="banner-texto">Convivir es construir juntos</div>
+  </div>
+  <!-- === Contenido principal === -->
+  <main>
+    <section id="normas">
+      <h2>Normas</h2>
+      <p>El Pacto de Convivencia es un acuerdo comunitario que promueve la armonía, el respeto mutuo y la cooperación entre todos los integrantes de una institución.</p>
+      <p>Un pacto de convivencia es un acuerdo colectivo que establece normas y pautas para asegurar una interacción respetuosa y armónica dentro de un grupo o comunidad.</p>
+    </section>
+
+    <section id="valores">
+      <h2>Valores</h2>
+      <ul>
+        <li>Fomentar el respeto entre estudiantes, docentes y comunidad educativa.</li>
+        <li>Promover la resolución pacífica de conflictos.</li>
+        <li>Fortalecer los valores institucionales.</li>
+        <li>Respetar las opiniones de los compañeros en clase.</li>
+        <li>Participar en las actividades y proyectos grupales.</li>
+        <li>Cuidar el material del aula.</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h2>Compromiso</h2>
+      <ul>
+        <li>Respeto mutuo.</li>
+        <li>Escuchar y no interrumpir.</li>
+        <li>Mantener la limpieza.</li>
+        <li>Ser puntual.</li>
+        <li>Comunicarse con amabilidad.</li>
+        <li>Resolver conflictos pacíficamente.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- === Pie de página === -->
+  <footer>
+    <p> © Yuliana Rodriguez 2025 Pacto de Convivencia | JV.BZ Proyecto Educativo</p>
+  </footer>
+
+  <script>
+    // 🎬 Efecto de introducción con clic
+    document.addEventListener("DOMContentLoaded", () => {
+      const intro = document.getElementById("intro");
+      const contenido = document.getElementById("contenido");
+
+      intro.addEventListener("click", () => {
+        intro.classList.add("ocultar");
+        setTimeout(() => {
+          intro.style.display = "none";
+          contenido.classList.add("mostrar");
+          document.querySelector("main").classList.add("mostrar");
+          document.querySelector("footer").classList.add("mostrar");
+        }, 1000);
+      });
+    });
+  </script>
+
+</body>
+</html>

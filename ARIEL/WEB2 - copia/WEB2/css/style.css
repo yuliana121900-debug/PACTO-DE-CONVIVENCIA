@@ -1,0 +1,286 @@
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background-color: #f4f7f5;
+  color: #333;
+}
+
+/* --- Encabezado --- */
+header {
+  background: linear-gradient(90deg, #0b8e1b, #10a524, #12b43a);
+  padding: 25px 0;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ✨ Aparición con efecto de ola y degradado */
+header h1 {
+  margin: 0;
+  font-size: 2.6em;
+  display: inline-block;
+  letter-spacing: 2px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: aparecer 2s ease forwards, colorOla 5s ease-in-out infinite;
+  background: linear-gradient(90deg, #fff176, #ffffff, #c8e6c9);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+}
+
+/* ✨ Subtítulo institucional */
+header p {
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #f5f5f5;
+  margin-top: 10px;
+  opacity: 0;
+  animation: aparecerTexto 2.5s ease forwards;
+  animation-delay: 0.5s;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ✨ Animaciones */
+@keyframes aparecerTexto {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecer {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes colorOla {
+  0% { background-position: 0%; }
+  50% { background-position: 100%; }
+  100% { background-position: 0%; }
+}
+
+/* --- Navegación --- */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s, border-bottom 0.3s;
+  font-size: 1em;
+}
+
+/* 🟢 Hover y activo */
+nav a:hover {
+  color: #fff176;
+  text-shadow: 0 0 6px rgba(255,255,255,0.6);
+}
+
+nav a.active {
+  border-bottom: 2px solid #fff176;
+  color: #fff176;
+}
+
+/* --- Banner rotativo --- */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.banner .slides {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  animation: slide 12s infinite;
+}
+
+.banner img {
+  width: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.banner-texto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: bold;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(-100%); }
+  66% { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+
+/* --- Secciones --- */
+main {
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+  background-color: white;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+h2 {
+  color: #0b8e1b;
+  border-bottom: 3px solid #10a524;
+  padding-bottom: 6px;
+  margin-bottom: 15px;
+  font-size: 1.6em;
+}
+
+/* --- Pie de página --- */
+footer {
+  text-align: center;
+  background-color: #2b2b2b;
+  color: white;
+  padding: 12px;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+}
+
+/* --- 🌿 Imágenes flotantes en el encabezado --- */
+.imagenes-header {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+  animation: aparecerImg 1.5s ease-in-out forwards;
+  opacity: 0;
+}
+
+@keyframes aparecerImg {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo base de imágenes decorativas */
+.imagenes-header img {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.4));
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.float1 { top: 20px; left: 10%; animation: flotarRebote1 6s ease-in-out infinite; }
+.float2 { top: 30px; left: 45%; animation: flotar2 10s infinite; }
+.float3 { top: 25px; left: 70%; animation: flotarRebote3 7s ease-in-out infinite; }
+
+@keyframes flotarRebote1 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(30px, -20px) rotate(5deg); }
+  50%  { transform: translate(60px, 10px) rotate(-5deg); }
+  75%  { transform: translate(30px, -10px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes flotarRebote3 {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-25px, -15px) rotate(-4deg); }
+  50%  { transform: translate(-50px, 8px) rotate(4deg); }
+  75%  { transform: translate(-20px, -10px) rotate(-3deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 🌐 Desplazamiento suave */
+html {
+  scroll-behavior: smooth;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("img/oip.png") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0.25; /* Ajusta la transparencia del fondo */
+  filter: blur(5px); /* Desenfoque del fondo */
+  z-index: -1; /* Envía la imagen detrás de todo el contenido */
+}
+
+/* 🌫 Fondo general */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("img/oip.png") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0.25;
+  filter: blur(5px);
+  z-index: -1;
+}
+
+/* 💠 Imagen de introducción centrada */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 1s ease;
+}
+
+#intro img.intro-img {
+  width: 250px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+#intro img.intro-img:hover {
+  transform: scale(1.05);
+}
+
+/* ✨ Animaciones de entrada y salida */
+#intro.ocultar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#contenido, main, footer {
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+#contenido.mostrar, main.mostrar, footer.mostrar {
+  opacity: 1;
+}
